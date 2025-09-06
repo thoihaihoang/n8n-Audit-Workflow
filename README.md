@@ -7,7 +7,7 @@ It generates a **Markdown or PDF report** that can be consumed directly, publish
 <img width="1777" height="782" alt="image" src="https://github.com/user-attachments/assets/36782a7c-fbaf-4304-a042-11a2361087fb" />
 
 ## Example Output
-- [Report Example 1 (AI Enabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_no_ai.md)  
+- [Report Example 1 (AI Enabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_using_ai.md)  
 - [Report Example 2 (AI Disabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_no_ai.md)
 
 ---
