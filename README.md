@@ -4,6 +4,12 @@ A reusable **auditing tool for n8n** that automatically analyses workflows for *
 
 It generates a **Markdown or PDF report** that can be consumed directly, published (e.g., GitHub Gist, Slack, Confluence), or enriched by an LLM for narrative summarisation.
 
+<img width="1777" height="782" alt="image" src="https://github.com/user-attachments/assets/36782a7c-fbaf-4304-a042-11a2361087fb" />
+
+## Example Output
+- [Report Example 1 (AI Enabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_no_ai.md)  
+- [Report Example 2 (AI Disabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_no_ai.md)
+
 ---
 
 ## Features
@@ -81,12 +87,6 @@ Each report includes:
   - AI Audit Findings (model, prompt preview, token estimate, runtime)  
   - Recommendations  
 - **Overall Recommendations** (security, performance, AI risks)
-
----
-
-## Example Output
-- [Report Example 1 (AI Enabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_no_ai.md)  
-- [Report Example 2 (AI Disabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_no_ai.md)
 
 ---
 
