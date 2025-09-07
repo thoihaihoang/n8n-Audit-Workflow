@@ -1,6 +1,6 @@
 # n8n Workflow Auditor
 
-A reusable auditing tool for n8n that automatically analyses workflows for security issues, performance risks, AI usage, and error handling gaps.
+A reusable auditing tool for n8n that automatically analyses workflows for security issues, performance risks, AI usage, error handling gaps, and naming clarity.
 
 It generates a **Markdown or PDF report** that can be consumed directly, published (e.g., GitHub Gist, Slack, Confluence), or enriched by an LLM for narrative summarisation.
 
@@ -33,6 +33,10 @@ It generates a **Markdown or PDF report** that can be consumed directly, publish
   - Flags nodes with potential runtime failures (APIs, DB queries, LLM calls, custom code)
   - Adds per-node recommendations (retry on failure, continue on error, fallback models, polling)
   - Includes global golden rules for error handling (Error Workflows, retries, notifications, failover strategies)
+ 
+- **Node Naming Audit**
+  - Detects nodes left with default names (e.g., Node1, Node2) or unclear short names
+  - Recommends descriptive, consistent naming to improve maintainability and debugging
 
 - **Reporting**
   - Outputs **Markdown** (`audit_report.md`)  
