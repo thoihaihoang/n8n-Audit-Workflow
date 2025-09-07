@@ -1,10 +1,10 @@
 # n8n Workflow Auditor
 
-A reusable **auditing tool for n8n** that automatically analyses workflows for **security issues, performance risks, and AI usage**.  
+A reusable auditing tool for n8n that automatically analyses workflows for security issues, performance risks, AI usage, and error handling gaps.
 
 It generates a **Markdown or PDF report** that can be consumed directly, published (e.g., GitHub Gist, Slack, Confluence), or enriched by an LLM for narrative summarisation.
 
-<img width="1777" height="782" alt="image" src="https://github.com/user-attachments/assets/36782a7c-fbaf-4304-a042-11a2361087fb" />
+<img width="1759" height="793" alt="Screenshot 2025-09-07 210348" src="https://github.com/user-attachments/assets/a409299a-ddec-486c-9919-85ee4b35bd4a" />
 
 ## Example Output
 - [Report Example 1 (AI Enabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_using_ai.md)  
@@ -28,6 +28,11 @@ It generates a **Markdown or PDF report** that can be consumed directly, publish
   - Audits all AI nodes (`@n8n/n8n-nodes-langchain`)  
   - Extracts model, preview of prompts, token estimates, execution times  
   - Provides counts: active, disabled, and total AI nodes
+
+- **Error Handling Analysis**
+  - Flags nodes with potential runtime failures (APIs, DB queries, LLM calls, custom code)
+  - Adds per-node recommendations (retry on failure, continue on error, fallback models, polling)
+  - Includes global golden rules for error handling (Error Workflows, retries, notifications, failover strategies)
 
 - **Reporting**
   - Outputs **Markdown** (`audit_report.md`)  
@@ -84,7 +89,8 @@ Each report includes:
   - Security Findings (tables of issues)  
   - Performance Findings (slow nodes, bottlenecks, disabled/unused)  
   - API & Credential Usage (node + credential type)  
-  - AI Audit Findings (model, prompt preview, token estimate, runtime)  
+  - AI Audit Findings (model, prompt preview, token estimate, runtime)
+  - Error Handling Findings (node-level risks + actionable fixes)  
   - Recommendations  
 - **Overall Recommendations** (security, performance, AI risks)
 
@@ -94,3 +100,6 @@ Each report includes:
 - Add inline PDF charts for runtime distribution  
 - Expand AI audit with cost estimation (tokens × pricing)  
 - Extend destinations: Jira, Notion, Google Drive
+- Add performance issues time blocks to identify when performance dips during morning, evening, or afternoon
+- Subflows identification within sublows. Currently only main workflow + subflows of main workflow is being audited
+- Improved report formatting, for both manual and AI generated reports
