@@ -100,6 +100,37 @@ Each report includes:
 
 ---
 
+## Scaling Considerations
+
+Running the **n8n Workflow Auditor** involves fetching past executions, parsing node data, and generating large Markdown/AI reports. This can be **resource intensive** depending on how many executions you analyse and the size of your workflows.
+ 
+### Instance Sizing (if using AWS)
+- **t2.micro / t2.small (1 GB RAM, 1 vCPU)** → *Not recommended*. Workflows with many executions or AI summarisation will likely crash or hang due to memory/CPU limits.  
+- **t3.small (2 GB RAM, 2 vCPU burstable)** → Minimum viable size for small audits.  
+- **t3.medium (4 GB RAM, 2 vCPU)** → Recommended for production use with AI summarisation enabled.  
+- **t3.large+ (8 GB RAM, 2+ vCPU)** → For teams auditing multiple workflows or large histories.
+
+### Execution Limits
+- Use the `maxExecutions` setting in the **Configuration** node to cap how many runs are analysed (default: `5`).  
+- Best practice is **20–50 executions per audit**. Avoid loading hundreds or thousands at once.  
+
+### Memory Optimisation
+- Drop unnecessary fields (avoid storing full execution logs).  
+- Aggregate metadata only (node name, runtime, errors).  
+- Slice arrays (`executions.slice(0, N)`) when iterating in custom code.  
+
+### AI Summarisation
+- AI prompts can grow large when embedding full JSON results.  
+- Keep JSON payloads lean (remove fields not needed for reporting).  
+- If using AI reporting, ensure at least **t3.medium (4 GB RAM)** to prevent out-of-memory crashes.  
+
+### Stability Enhancements
+- Enable **swap space** on smaller instances as a buffer (2 GB recommended).  
+- Separate heavy audits into dedicated workflows, isolating them from production automations.  
+- Consider offloading summarisation (AI Writer) to a serverless function or bigger host if costs allow.  
+
+---
+
 ## 🔮 Roadmap
 - Add inline PDF charts for runtime distribution  
 - Expand AI audit with cost estimation (tokens × pricing)  
