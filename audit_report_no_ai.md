@@ -6,6 +6,7 @@
 - **Never-executed nodes**: Nodes that are present but never triggered in analysed runs.
 - **Potential bottleneck**: A node with significantly higher average execution time than others.
 - **AI nodes**: Any workflow nodes calling an LLM or AI model.
+- **Error handling** → Potentially risky nodes and how to mitigate failures.
 
 ## Global Summary
 - **Total workflows analysed:** 2
