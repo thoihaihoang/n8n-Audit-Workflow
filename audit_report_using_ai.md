@@ -1,189 +1,154 @@
-# Workflow Audit Report  
+# Workflow Audit Report
 
 ## Glossary
-- **Identifiers** → Sensitive company-specific data (flagged if present).  
-- **Disabled nodes** → Nodes that exist in the workflow but are not executed.  
-- **Never-executed nodes** → Nodes that are present but never triggered in analysed runs.  
-- **Potential bottleneck** → A node with significantly higher average execution time than others.  
-- **AI nodes** → Any workflow nodes calling an LLM or AI model.  
+- **Identifiers**: Sensitive company-specific data (flagged if present).
+- **Disabled nodes**: Nodes that exist in the workflow but are not executed.
+- **Never-executed nodes**: Nodes that are present but never triggered in analysed runs.
+- **Potential bottleneck**: A node with significantly higher average execution time than others.
+- **AI nodes**: Any workflow nodes calling an LLM or AI model.
+- **Error handling**: Potentially risky nodes and how to mitigate failures.
 
 ---
 
 ## Global Summary
-- **Total workflows analysed:** 2  
-- **Total issues by severity:** 🔴 0 / 🟠 2 / 🟢 8  
-- **Overall observations:**  
-  - No high-severity security issues, but two medium-severity “suspicious long string” findings warrant further scrutiny.  
-  - Eight low-severity identifier exposures (mostly “ECLIPSE: RISING”) indicate company references are leaking into node properties.  
-  - The “Message a model” OpenAI node in the main workflow dominates runtime (≈ 51 %), making AI usage the single largest performance cost.  
-  - Credentials are consistently referenced via “predefined” or “external” stores; no inline, hard-coded, or custom credentials detected.  
-  - The sub-workflow is extremely lightweight (≈ 6 ms) with all AI nodes disabled, suggesting unused prototypes that could be removed or documented.  
+- **Total workflows analysed:** 2
+- **Total issues by severity:** 🔴 High: 3, 🟠 Medium: 2, 🟢 Low: 0
+- **Overall observations:**
+  - Systemic risks exist in API node credential usage with both inline and external credentials present.
+  - Performance bottlenecks are mainly due to unstable nodes, impacting workflow efficiency.
+  - AI nodes are actively used in workflows, with potential token consumption concerns.
+  - Error-handling recommendations are focused on enabling retries and fallback models for external services.
 
 ---
 
 ## Workflows Audited
 
-### Workflow “My workflow” Overview
-This primary workflow orchestrates Airtable look-ups, Google Docs generation, Drive checks, and AI-driven sentiment analysis.  
+## 1. My Workflow
+This workflow, labeled as "Main Workflow (My workflow)," integrates various services such as Airtable, Google Docs, and AI nodes like LanguageChain's OpenAI models. The audit revealed 5 issues, including 2 medium-severity issues related to credential usage and 3 low-severity issues related to API node credentials.
 
-- **Workflow ID:** DhMNlbRuxzTMROkZ  
-- **Executions analysed:** 5  
-- **Average runtime:** 6 244 ms  
+### Security Findings
+- **Severity Summary:**
+  - 🔴 High: 0
+  - 🟠 Medium: 2
+  - 🟢 Low: 3
+  
+| Node              | Issue                    | Severity |
+|-------------------|--------------------------|----------|
+| Create a document | Suspicious long string    | 🟠       |
+| Check Drive       | Suspicious long string    | 🟠       |
+| Check Drive       | Auth keyword              | 🟢       |
+| Update Doc        | Auth keyword              | 🟢       |
+| Update New Doc    | Auth keyword              | 🟢       |
 
----
+### Performance Findings
+The average runtime for this workflow is 7190 milliseconds. The slowest nodes and potential bottlenecks were identified. Disabled and never-executed nodes were also listed.
 
-#### Security Findings
-The workflow exposes several low-severity identifiers and two medium-severity long-string parameters, but no high-severity risks.
+**Slowest Nodes**
+| Node            | Avg Execution Time (ms) |
+|-----------------|--------------------------|
+| Message a model | 3211                     |
+| Search records  | 2754                     |
+| Get document    | 454                      |
 
-| Severity | Count |
-|----------|-------|
-| 🔴 High  | 0 |
-| 🟠 Medium | 2 |
-| 🟢 Low | 8 |
+#### Potential Bottlenecks
+| Node         | Reason                       |
+|--------------|------------------------------|
+| Search records | Unstable execution time        |
 
-| Node | Issue | Severity |
-|------|-------|----------|
-| Search records | Company identifier | 🟢 |
-| Search records | Company identifier | 🟢 |
-| Create a document | Suspicious long string | 🟠 |
-| Check Drive | Suspicious long string | 🟠 |
-| Check Drive | Auth keyword | 🟢 |
-| Update Doc | Auth keyword | 🟢 |
-| Update New Doc | Auth keyword | 🟢 |
-| Update record | Company identifier | 🟢 |
-| Update record | Company identifier | 🟢 |
-| Message a model | Company identifier | 🟢 |
+#### Disabled & Never-Executed Nodes
+| Node            | Status          |
+|-----------------|-----------------|
+| Create a document | Never Executed  |
+| Loop Over Items  | Never Executed  |
+| Update New Doc   | Never Executed  |
+| Update record   | Never Executed  |
+| Label Comments  | Never Executed  |
 
----
+### API & Credential Usage
 
-#### Performance Findings
-Execution time is heavily skewed toward two nodes: “Message a model” (OpenAI) and “Search records” (Airtable). All other nodes collectively contribute < 15 % of runtime.
+| Node             | Type                        | Credential Type |
+|------------------|-----------------------------|-----------------|
+| Search records   | n8n-nodes-base.airtable      | Predefined      |
+| Create a document | n8n-nodes-base.googleDocs    | External        |
+| Check Drive      | n8n-nodes-base.httpRequest   | Predefined      |
+| Get document     | n8n-nodes-base.googleDocs    | External        |
+| Update Doc       | n8n-nodes-base.httpRequest   | Predefined      |
+| Update New Doc   | n8n-nodes-base.httpRequest   | Predefined      |
+| Update record    | n8n-nodes-base.airtable      | Predefined      |
+| Message a model  | @n8n/n8n-nodes-langchain.openAi | Predefined      |
+| Label Comments   | @n8n/n8n-nodes-langchain.openAi | Predefined      |
 
-##### Slowest Nodes
-| Node | Avg Execution Time (ms) |
-|------|-------------------------|
-| Message a model | 3 194 |
-| Search records | 2 170 |
-| Get document | 369 |
+### AI Audit Findings
+The workflow contains 2 AI nodes with details of model usage, token estimates, and average execution times.
 
-##### Potential Bottlenecks
-| Node | Reason |
-|------|--------|
-| Search records | Disproportionately high runtime |
-| Message a model | Disproportionately high runtime |
-| Get document | Disproportionately high runtime |
+| Node Name    | Node Type                   | Model            | Disabled | Preview | Token Estimate | Avg Execution Time (ms) |
+|--------------|-----------------------------|------------------|----------|---------|----------------|--------------------------|
+| Message a model | @n8n/n8n-nodes-langchain.openAi | gpt-3.5-turbo    | false    | {...}   | 276            | 3211                    |
+| Label Comments | @n8n/n8n-nodes-langchain.openAi | unknown-model    | false    | {...}   | 145            | 0                       |
 
-##### Disabled & Never-Executed Nodes
-| Node | Status |
-|------|--------|
-| Create a document | Never Executed |
-| Loop Over Items | Never Executed |
-| Update New Doc | Never Executed |
-| Update record | Never Executed |
-| Label Comments | Never Executed |
+### Error Handling Findings
+The workflow has various nodes with potential failure risks. Recommendations include best practices for error handling.
 
----
+| Node             | Potential Risk           | Type      | Recommendation |
+|------------------|--------------------------|-----------|----------------|
+| Search records   | Potential failure        | airtable  | Validate record/document IDs before execution. Add an Error Workflow trigger to capture failures and notify you.
+| Create a document | Potential failure        | googleDocs | Validate record/document IDs before execution. Add an Error Workflow trigger to capture failures and notify you.
+| Check Drive      | Potential failure        | httpRequest | Enable `Retry on Fail` and set a reasonable timeout. Use `Continue On Error` so the workflow doesn’t stop when the API fails.
+| Get document     | Potential failure        | googleDocs | Validate record/document IDs before execution. Add an Error Workflow trigger to capture failures and notify you.
+| Update Doc       | Potential failure        | httpRequest | Enable `Retry on Fail` and set a reasonable timeout. Use `Continue On Error` so the workflow doesn’t stop when the API fails.
+| Update New Doc   | Potential failure        | httpRequest | Enable `Retry on Fail` and set a reasonable timeout. Use `Continue On Error` so the workflow doesn’t stop when the API fails.
+| Update record    | Potential failure        | airtable  | Validate record/document IDs before execution. Add an Error Workflow trigger to capture failures and notify you.
+| Message a model  | Potential failure        | openAi    | External APIs can rate-limit or return errors. Add Error Workflows for alerts and configure a fallback (e.g. switch to another model/service).
+| Label Comments   | Potential failure        | openAi    | External APIs can rate-limit or return errors. Add Error Workflows for alerts and configure a fallback (e.g. switch to another model/service).
 
-#### API & Credential Usage
-| Node | Type | Credential Type |
-|------|------|-----------------|
-| Search records | n8n-nodes-base.airtable | predefined |
-| Create a document | n8n-nodes-base.googleDocs | external |
-| Check Drive | n8n-nodes-base.httpRequest | predefined |
-| Get document | n8n-nodes-base.googleDocs | external |
-| Update Doc | n8n-nodes-base.httpRequest | predefined |
-| Update New Doc | n8n-nodes-base.httpRequest | predefined |
-| Update record | n8n-nodes-base.airtable | predefined |
-| Message a model | @n8n/n8n-nodes-langchain.openAi | predefined |
-| Label Comments | @n8n/n8n-nodes-langchain.openAi | predefined |
-
-No inline, hard-coded, or custom credentials detected.
-
----
-
-#### AI Audit Findings
-Two active OpenAI-based nodes power sentiment analysis and comment labelling, accounting for an estimated 421 tokens per run.
-
-| Node Name | Node Type | Model | Disabled | Preview | Token Estimate | Avg Execution Time (ms) |
-|-----------|-----------|-------|----------|---------|----------------|-------------------------|
-| Message a model | @n8n/n8n-nodes-langchain.openAi | gpt-3.5-turbo | false | =You are a marketing analyst. You’ve been given an array of objects within {{ $json.commentsText }} and must … | 276 | 3 194 |
-| Label Comments | @n8n/n8n-nodes-langchain.openAi | unknown-model | false | =LABELLING PROMPT  You are a social-media sentiment analyst. You must classify each Instagram comment as exactly one of … | 145 | 0 |
-
-- **Total AI nodes:** 2  
-- **Active AI nodes:** 2  
-- **Disabled AI nodes:** 0  
-- **Estimated total tokens:** 421  
+### Recommendations
+- Validate all record/document IDs before execution to prevent errors.
+- Implement retries and reasonable timeouts for flaky APIs.
+- Configure fallback models in case of failure scenarios.
 
 ---
 
-#### Recommendations
-The workflow leaks several low-severity identifiers and contains two medium-severity long-string parameters; these should be refactored into environment variables to prevent inadvertent exposure across environments. Significant execution time is spent in the Airtable “Search records” node and the OpenAI “Message a model” node. Optimising the Airtable query (for example, by batching or filtering records) and refining or caching the AI prompt would cut both latency and cost. Because AI usage represents more than half of the total runtime, periodic review of token consumption, model selection, and prompt length is recommended to control spend and ensure compliance with internal AI-governance policies.
+## 2. My Sub-Workflow 1
+This subflow, labeled as "Subflow (My Sub-Workflow 1)," focuses on using OpenAI models. The audit revealed 1 high-severity issue related to AI node usage.
+
+### Security Findings
+- **Severity Summary:**
+  - 🔴 High: 1
+  - 🟠 Medium: 0
+  - 🟢 Low: 0
+
+| Node           | Issue            | Severity |
+|----------------|------------------|----------|
+| AI node        | Common username  | 🔴       |
+
+### AI Audit Findings
+The subflow includes 2 AI nodes that may pose a risk in terms of common usernames and visibility of sensitive data.
+
+| Node Name        | Node Type                    | Model        | Disabled | Preview | Token Estimate | Avg Execution Time (ms) |
+|------------------|------------------------------|--------------|----------|---------|----------------|--------------------------|
+| OpenAI Chat Model | @n8n/n8n-nodes-langchain.lmChatOpenAi | o3           | true     |       | 0              | 0                      |
+| AI node          | @n8n/n8n-nodes-langchain.chainLlm | unknown-model | true     | =test   | 2              | 1                      |
+
+### Error Handling Findings
+The subflow identified potential failure risks related to AI nodes, with recommendations focusing on error workflows and fallback models.
+
+| Node             | Potential Risk           | Type                     | Recommendation |
+|------------------|--------------------------|--------------------------|----------------|
+| OpenAI Chat Model | Potential failure        | @n8n/n8n-nodes-langchain.lmChatOpenAi | External APIs can rate-limit or return errors. Add Error Workflows for alerts and configure a fallback (e.g. switch to another model/service).
+| AI node          | Potential failure        | @n8n/n8n-nodes-langchain.chainLlm | LLM calls may timeout or exhaust quota. Configure retries, add fallback models, and use polling for long tasks.
 
 ---
 
-### Workflow “My Sub-Workflow 1” Overview
-A lightweight helper sub-flow triggered by other workflows; it performs minor field transformations and currently contains experimental AI nodes that are disabled.  
-
-- **Workflow ID:** n4UXVTZ9CiywJMOY  
-- **Executions analysed:** 5  
-- **Average runtime:** 6 ms  
-
----
-
-#### Security Findings
-No security issues detected.
-
----
-
-#### Performance Findings
-Runtime is negligible, and no instability or bottlenecks are present.
-
-##### Slowest Nodes
-| Node | Avg Execution Time (ms) |
-|------|-------------------------|
-| If | 13 |
-| When Executed by Another Workflow | 2 |
-| Edit Fields | 1 |
-
-##### Potential Bottlenecks
-None.
-
-##### Disabled & Never-Executed Nodes
-| Node | Status |
-|------|--------|
-| OpenAI Chat Model | Disabled |
-| AI node | Disabled |
-
----
-
-#### API & Credential Usage
-No API nodes detected.
-
----
-
-#### AI Audit Findings
-Two AI nodes are present but fully disabled; they consume no tokens at runtime.
-
-| Node Name | Node Type | Model | Disabled | Preview | Token Estimate | Avg Execution Time (ms) |
-|-----------|-----------|-------|----------|---------|----------------|-------------------------|
-| OpenAI Chat Model | @n8n/n8n-nodes-langchain.lmChatOpenAi | o3 | true |  | 0 | 0 |
-| AI node | @n8n/n8n-nodes-langchain.chainLlm | unknown-model | true | =test | 2 | 1 |
-
-- **Total AI nodes:** 2  
-- **Active AI nodes:** 0  
-- **Disabled AI nodes:** 2  
-- **Estimated total tokens:** 2  
-
----
-
-#### Recommendations
-Although this sub-workflow executes quickly, the presence of unused AI prototype nodes adds maintenance overhead and a small risk of accidental activation. Removing these disabled nodes or documenting their experimental purpose will simplify the flow. Given the minimal functionality and 6 ms runtime, consider merging this helper into the parent workflow to reduce orchestration complexity.
+### Recommendations
+1. Validate all record/document IDs before execution to prevent potential failures.
+2. Implement retries with reasonable timeouts for APIs prone to failure.
+3. Configure fallback models in AI workflows to mitigate risks and ensure continuity.
 
 ---
 
 ## Overall Recommendations
-1. **Identifier exposure:** Refactor node properties to reference variables or secrets instead of embedding project names (“ECLIPSE: RISING”) or long search strings to curb information leakage.  
-2. **Performance bottlenecks:** Optimise the Airtable “Search records” node (add filters, reduce returned fields) and streamline prompts or switch to lower-cost models for “Message a model” to shrink its 51 % runtime share.  
-3. **Credential hygiene:** Continue using predefined/external credential stores but introduce periodic reviews to verify token scope, rotation schedules, and least-privilege settings.  
-4. **AI usage risks:** Monitor token consumption (≈ 421 tokens/run) and validate that “unknown-model” configurations are intentional; standardise on approved models and implement guardrails for prompt length.  
-5. **Monitoring & maintainability:** Enable execution-time alerts for nodes exceeding expected thresholds, decommission unused nodes/sub-flows, and establish code reviews for prompt changes to maintain workflow quality.
+- **Ensure Credential Hygiene:** Regularly review and rotate credentials to prevent unauthorized access.
+- **Optimize Performance:** Address unstable nodes causing bottlenecks for improved workflow efficiency.
+- **Manage AI Token Consumption:** Monitor token usage to avoid depletion and over-reliance on specific models.
+- **Enhance Error Handling:** Implement error workflows, retries on failure, fallback models, and continue on error strategies for robust workflow resilience.
+- **Monitor and Maintain Workflows:** Regularly monitor workflow execution, check for anomalies, and ensure maintainability.
