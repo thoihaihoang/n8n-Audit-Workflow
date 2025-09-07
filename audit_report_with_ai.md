@@ -139,21 +139,7 @@ The subflow identified potential failure risks related to AI nodes, with recomme
 
 ---
 
-## 3. My Sub-Workflow 2
-This subflow titled "Subflow (My Sub-Workflow 2)" did not reveal any issues during the audit.
-
-No security, performance, AI, or error handling findings were detected in this subflow.
-
----
-
-## 4. Unnamed Workflow
-This unnamed workflow was studied and found to have no issues during the audit.
-
-No security, performance, AI, or error handling findings were detected in this workflow.
-
----
-
-## Recommendations
+### Recommendations
 1. Validate all record/document IDs before execution to prevent potential failures.
 2. Implement retries with reasonable timeouts for APIs prone to failure.
 3. Configure fallback models in AI workflows to mitigate risks and ensure continuity.
