@@ -7,6 +7,7 @@
 - **Potential bottleneck**: A node with significantly higher average execution time than others.
 - **AI nodes**: Any workflow nodes calling an LLM or AI model.
 - **Error handling** → Potentially risky nodes and how to mitigate failures.
+- **Unclear node names**: Nodes left with defaults like `Node1` or very short names.
 
 ## Global Summary
 - **Total workflows analysed:** 2
@@ -16,8 +17,8 @@
 
 ### Workflow Overview
 - Workflow ID: DhMNlbRuxzTMROkZ
-- Executions analysed: 5
-- Average runtime: 5702 ms
+- Executions analysed: 14
+- Average runtime: 6659 ms
 
 ### Issue Summary
 | Severity | Count |
@@ -39,9 +40,9 @@
 #### Slowest Nodes
 | Node | Avg Execution Time (ms) |
 |------|--------------------------|
-| Message a model | 3974 |
-| Search records | 595 |
-| Get document | 361 |
+| Message a model | 3483 |
+| Search records | 1983 |
+| Get document | 418 |
 
 #### Disabled & Never Executed Nodes
 | Node | Status |
@@ -68,13 +69,18 @@
 ### AI Audit Findings
 | Node Name | Node Type | Model | Disabled | Preview | Token Estimate | Avg Execution Time (ms) |
 |-----------|-----------|-------|----------|---------|----------------|--------------------------|
-| Message a model | @n8n/n8n-nodes-langchain.openAi | gpt-3.5-turbo | false | {"values":[{"content":"=You are a marketing analyst. You’ve been given an array of objects within {{ $json.commentsText ... | 276 | 3974 |
+| Message a model | @n8n/n8n-nodes-langchain.openAi | gpt-3.5-turbo | false | {"values":[{"content":"=You are a marketing analyst. You’ve been given an array of objects within {{ $json.commentsText ... | 276 | 3483 |
 | Label Comments | @n8n/n8n-nodes-langchain.openAi | unknown-model | false | =LABELLING PROMPT  You are a social‑media sentiment analyst. You must classify each Instagram comment as exactly one of:... | 145 | 0 |
 
 - Total AI nodes: 2
 - Active AI nodes: 2
 - Disabled AI nodes: 0
 - Estimated total tokens: 421
+
+### Node Naming
+| Node | Issue |
+|------|-------|
+| If | Unclear or generic name — consider renaming for clarity |
 
 ### Error Handling Findings
 | Node | Potential Risk | Type | Recommendation |
@@ -94,13 +100,14 @@
 - Optimise or refactor slow nodes to reduce execution time.
 - Investigate why certain nodes never execute and confirm they are correctly configured.
 - Monitor AI node usage, token consumption, and prompt length to prevent excessive costs or instability.
+- Rename unclear or default nodes for better maintainability.
 
 ## Subflow (My Sub-Workflow 1)
 
 ### Workflow Overview
 - Workflow ID: n4UXVTZ9CiywJMOY
-- Executions analysed: 5
-- Average runtime: 43 ms
+- Executions analysed: 20
+- Average runtime: 30 ms
 
 ### Issue Summary
 | Severity | Count |
@@ -119,8 +126,8 @@
 | Node | Avg Execution Time (ms) |
 |------|--------------------------|
 | Execute Workflow | 39 |
-| When Executed by Another Workflow | 2 |
-| Edit Fields | 1 |
+| If | 13 |
+| When Executed by Another Workflow | 1 |
 
 #### Disabled & Never Executed Nodes
 | Node | Status |
@@ -144,6 +151,9 @@
 - Disabled AI nodes: 2
 - Estimated total tokens: 2
 
+### Node Naming
+*All nodes have clear, descriptive names.*
+
 ### Error Handling Findings
 | Node | Potential Risk | Type | Recommendation |
 |------|----------------|------|----------------|
@@ -156,9 +166,18 @@
 - Validate whether disabled nodes are still required; remove unused ones.
 - Monitor AI node usage, token consumption, and prompt length to prevent excessive costs or instability.
 
+## Quick Checklist
+- ⚠️ No security issues
+- ⚠️ No performance bottlenecks
+- ⚠️ No disabled or never-executed nodes
+- ✅ Credentials properly configured
+- ⚠️ AI usage monitored & controlled
+- ⚠️ Nodes have clear names
+
 ## Overall Recommendations
 - Address security issues across workflows with priority.
 - Focus on performance bottlenecks to improve efficiency.
 - Review disabled nodes for potential cleanup.
 - Investigate never-executed nodes for misconfiguration or redundancy.
 - Track AI node usage across workflows and review prompt/token design for cost-effectiveness.
+- Improve workflow maintainability by renaming unclear node labels.
