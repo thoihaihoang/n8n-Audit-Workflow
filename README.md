@@ -6,13 +6,13 @@ It generates a **Markdown or PDF report** that can be consumed directly, publish
 
 <img width="1759" height="793" alt="Screenshot 2025-09-07 210348" src="https://github.com/user-attachments/assets/a409299a-ddec-486c-9919-85ee4b35bd4a" />
 
-## Example Output
+## 👀 Example Output
 - [Report Example 1 (AI Enabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_using_ai.md)  
 - [Report Example 2 (AI Disabled in Workflow)](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/audit_report_no_ai.md)
 
 ---
 
-## Features
+## 🌟 Features
 - **Security Analysis**
   - Detects leaked secrets, API keys, bearer tokens, and weak passwords  
   - Flags company identifiers configured in the `Configuration` node  
@@ -46,7 +46,7 @@ It generates a **Markdown or PDF report** that can be consumed directly, publish
 
 ---
 
-## Setup
+## ⚙️ Setup
 
 ### 1. Import Workflow
 Load the provided `My workflow 2.json` into your n8n instance. Do this in its own workflow.
@@ -85,7 +85,7 @@ Trigger the workflow manually (**Test workflow**) to run the audit:
 
 ---
 
-## Report Contents
+## 📜 Report Contents
 Each report includes:
 - **Glossary** of audit terms  
 - **Global Summary** (workflows analysed, issues by severity)  
@@ -100,7 +100,7 @@ Each report includes:
 
 ---
 
-## Scaling Considerations
+## ⚖️ Scaling Considerations
 
 Running the **n8n Workflow Auditor** involves fetching past executions, parsing node data, and generating large Markdown/AI reports. This can be **resource intensive** depending on how many executions you analyse and the size of your workflows.
  
@@ -128,6 +128,44 @@ Running the **n8n Workflow Auditor** involves fetching past executions, parsing 
 - Enable **swap space** on smaller instances as a buffer (2 GB recommended).  
 - Separate heavy audits into dedicated workflows, isolating them from production automations.  
 - Consider offloading summarisation (AI Writer) to a serverless function or bigger host if costs allow.  
+
+---
+
+## 🛠️ Troubleshooting
+
+Running audits can sometimes stress small EC2 instances or misconfigured n8n environments.  
+Here are common issues and fixes:
+
+### 1. Workflow Crashes / EC2 Instance Freezes
+**Symptom:** The whole n8n process or EC2 instance stops responding during an audit.  
+**Cause:** Out-of-memory (OOM) kill on small instances (`t2.micro`, `t2.small`). The auditor loads too many executions into memory.  
+**Fix:**
+- Upgrade to at least `t3.small` (2 GB RAM) or `t3.medium` (4 GB RAM).  
+- Limit executions in **Configuration → `maxExecutions`** (20–50 recommended).  
+- Add swap space (2 GB) for stability buffer.  
+
+---
+
+### 2. Workflow Hangs at AI Writer
+**Symptom:** The audit gets stuck when generating the AI summary.  
+**Cause:** Prompt too large (full JSON > 100s of KB) or instance CPU throttling.  
+**Fix:**
+- Reduce execution history (`maxExecutions`).  
+- Trim unneeded fields from JSON before passing to AI.  
+- Ensure sufficient memory (4 GB+).  
+
+---
+
+### 3. Database Bloat
+**Symptom:** SQLite/Postgres DB grows very large, queries slow down.  
+**Cause:** n8n stores full workflow execution logs, including audit payloads.  
+**Fix:**
+- Use **SQLite vacuum** or Postgres `VACUUM FULL`.  
+- Configure n8n to prune old executions:  
+  ```env
+  EXECUTIONS_DATA_PRUNE=true
+  EXECUTIONS_DATA_MAX_AGE=336  # keep 14 days (hours)
+  EXECUTIONS_DATA_PRUNE_HARD_DELETE=true
 
 ---
 
