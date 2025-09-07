@@ -11,12 +11,12 @@
 - **Total workflows analysed:** 2
 - **Total issues by severity:** 🔴 High: 1 / 🟠 Medium: 2 / 🟢 Low: 3
 
-## Main Workflow (My workflow)
+## Main Workflow (My Main Workflow)
 
 ### Workflow Overview
 - Workflow ID: DhMNlbRuxzTMROkZ
-- Executions analysed: 9
-- Average runtime: 7190 ms
+- Executions analysed: 5
+- Average runtime: 5702 ms
 
 ### Issue Summary
 | Severity | Count |
@@ -38,9 +38,9 @@
 #### Slowest Nodes
 | Node | Avg Execution Time (ms) |
 |------|--------------------------|
-| Message a model | 3211 |
-| Search records | 2754 |
-| Get document | 454 |
+| Message a model | 3974 |
+| Search records | 595 |
+| Get document | 361 |
 
 #### Disabled & Never Executed Nodes
 | Node | Status |
@@ -67,7 +67,7 @@
 ### AI Audit Findings
 | Node Name | Node Type | Model | Disabled | Preview | Token Estimate | Avg Execution Time (ms) |
 |-----------|-----------|-------|----------|---------|----------------|--------------------------|
-| Message a model | @n8n/n8n-nodes-langchain.openAi | gpt-3.5-turbo | false | {"values":[{"content":"=You are a marketing analyst. You’ve been given an array of objects within {{ $json.commentsText ... | 276 | 3211 |
+| Message a model | @n8n/n8n-nodes-langchain.openAi | gpt-3.5-turbo | false | {"values":[{"content":"=You are a marketing analyst. You’ve been given an array of objects within {{ $json.commentsText ... | 276 | 3974 |
 | Label Comments | @n8n/n8n-nodes-langchain.openAi | unknown-model | false | =LABELLING PROMPT  You are a social‑media sentiment analyst. You must classify each Instagram comment as exactly one of:... | 145 | 0 |
 
 - Total AI nodes: 2
@@ -98,8 +98,8 @@
 
 ### Workflow Overview
 - Workflow ID: n4UXVTZ9CiywJMOY
-- Executions analysed: 20
-- Average runtime: 22 ms
+- Executions analysed: 5
+- Average runtime: 43 ms
 
 ### Issue Summary
 | Severity | Count |
@@ -117,9 +117,9 @@
 #### Slowest Nodes
 | Node | Avg Execution Time (ms) |
 |------|--------------------------|
-| Execute Workflow | 43 |
-| If | 13 |
-| When Executed by Another Workflow | 1 |
+| Execute Workflow | 39 |
+| When Executed by Another Workflow | 2 |
+| Edit Fields | 1 |
 
 #### Disabled & Never Executed Nodes
 | Node | Status |

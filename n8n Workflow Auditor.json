@@ -109,7 +109,7 @@
             {
               "id": "a6025992-1b74-4f0d-b29e-5a8dc621be35",
               "name": "shouldUseAIReporting",
-              "value": true,
+              "value": false,
               "type": "boolean"
             }
           ]
@@ -357,7 +357,7 @@
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
       "position": [
-        2016,
+        2032,
         1120
       ],
       "id": "0289611a-b55a-4745-8065-064b8da09e09",
@@ -990,7 +990,7 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "904be2f1-7cfc-46c1-9b2b-a49bd9010a55",
+  "versionId": "cf96c8ab-44ae-4219-9eff-03707d9f2247",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "d22bf38c5df9daeb6872ea9d2d5f8f8421979a250a9c783ff1a7b5d41d819222"
