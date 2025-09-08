@@ -19,7 +19,7 @@ Open the **Configuration** node and adjust:
 
 ### 3. Connect Credentials
 Ensure the following credentials are configured in n8n:
-- **n8nApi** → access your instance settings and generate an API key (used by `Get Executions`)  
+- **n8nApi** → access your instance settings and generate an API key (used by `Get Executions`). [Here's how](https://docs.n8n.io/api/authentication/#create-an-api-key) to get the key.
 - **openAiApi** (or another LLM) → for AI summarisation (if enabled)  
 - **httpCustomAuth** + **githubApi**  **OPTIONAL** → for publishing reports as GitHub Gists (You can replace this step with Slack, Confluence, or ConvertAPI.)
 
