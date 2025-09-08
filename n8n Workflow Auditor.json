@@ -40,95 +40,6 @@
     },
     {
       "parameters": {
-        "resource": "execution",
-        "limit": "={{ $json.maxExecutions }}",
-        "filters": {
-          "workflowId": {
-            "__rl": true,
-            "value": "DhMNlbRuxzTMROkZ",
-            "mode": "list",
-            "cachedResultName": "My workflow (#DhMNlbRuxzTMROkZ)"
-          },
-          "status": "success"
-        },
-        "options": {
-          "activeWorkflows": true
-        },
-        "requestOptions": {}
-      },
-      "type": "n8n-nodes-base.n8n",
-      "typeVersion": 1,
-      "position": [
-        400,
-        1088
-      ],
-      "id": "4502b8ec-d5d8-4b0d-8eaa-443b0e6a27cf",
-      "name": "Get Latest Successful Executions of Workflow",
-      "notesInFlow": true,
-      "credentials": {
-        "n8nApi": {
-          "id": "xwUYhDd4AcRFpYfL",
-          "name": "n8n account 2"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "68506356-d6c9-4200-ad97-3cf63a0f6aaf",
-              "name": "maxExecutions",
-              "value": 20,
-              "type": "number"
-            },
-            {
-              "id": "3a89c1ef-f08a-4c58-bf1f-e6a09fb354e7",
-              "name": "bottleneckThreshold",
-              "value": 1.5,
-              "type": "number"
-            },
-            {
-              "id": "c1d01d6f-19ce-4c18-8c2e-0cceef1a3573",
-              "name": "unstableThreshold",
-              "value": 0.5,
-              "type": "number"
-            },
-            {
-              "id": "2b7b8c98-463c-47cb-b133-1da7459bc431",
-              "name": "shouldAuditSubflows ",
-              "value": true,
-              "type": "boolean"
-            },
-            {
-              "id": "dcd3d1e3-f035-4d96-9bee-ca4494365606",
-              "name": "companyIdentifiers",
-              "value": "FlagThisTerm,FlagThisAlso",
-              "type": "string"
-            },
-            {
-              "id": "a6025992-1b74-4f0d-b29e-5a8dc621be35",
-              "name": "shouldUseAIReporting",
-              "value": true,
-              "type": "boolean"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        192,
-        1088
-      ],
-      "id": "83c7cc44-265a-4c3c-96b4-43510e5c5be9",
-      "name": "Configuration",
-      "notesInFlow": true,
-      "notes": "For Workflow"
-    },
-    {
-      "parameters": {
         "content": "## 🛡️ About the Workflow Auditor\n\nThe **n8n Workflow Auditor** is a reusable audit workflow that automatically analyses other n8n workflows for:\n\n- 🔐 **Security issues** → Identifiers, credentials, and misconfigurations  \n- ⚡ **Performance risks** → Slow or unstable nodes, bottlenecks, disabled/never-used nodes  \n- 🤖 **AI usage** → Tracks AI/LLM nodes, token estimates, execution times, and model metadata\n- 🚦 **Error Handling** → Flags nodes with potential runtime failures (APIs, DB queries, LLM calls, custom code)\n\n\nThe auditor produces a **Markdown report** that can be consumed directly or enriched by an LLM for narrative summarization. Reports are easily shared via GitHub Gists, Slack, Confluence, or other integrations.  \n\n\n### 📌 Legend\n- **avgExecutionTime** → average runtime (ms)\n\n- **variance / stdev** → how much runtimes fluctuate (bigger = less stable)\n\n- **samples** → number of times node executed\n\n- **performanceGrade** → ✅ stable · ⚠️ unstable (high variance) · 🔴 bottleneck (slow vs workflow avg)\n\n- **dominantShare** → % of workflow runtime spent in this node\n\n- **issuesFound / severityCount** → number of flagged findings, grouped by severity (🔴 high, 🟠 medium, 🟢 low)\n\n- **apiNodes** → nodes that perform HTTP/API requests, with credential classification (hardcoded, predefined, generic, OAuth)\n\n- **aiNodes** → details of all AI nodes (model, disabled, preview prompt, token estimate, average execution time)\nError Handling Analysis 🚦 ntifie pl",
         "height": 816,
         "width": 790,
@@ -666,6 +577,140 @@
       ],
       "id": "dfab4011-cdc6-4947-adb7-c32cdbdb3f92",
       "name": "Readability Audit"
+    },
+    {
+      "parameters": {
+        "content": "## Configure This\n- maxExecutions, \n- shouldAuditSubflows , \n- companyIdentifiers, \n- shouldUseAIReporting",
+        "height": 336,
+        "width": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        112,
+        928
+      ],
+      "id": "2e15b9a7-830d-4fa4-bdc1-cecb8a22ae35",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "68506356-d6c9-4200-ad97-3cf63a0f6aaf",
+              "name": "maxExecutions",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "3a89c1ef-f08a-4c58-bf1f-e6a09fb354e7",
+              "name": "bottleneckThreshold",
+              "value": 1.5,
+              "type": "number"
+            },
+            {
+              "id": "c1d01d6f-19ce-4c18-8c2e-0cceef1a3573",
+              "name": "unstableThreshold",
+              "value": 0.5,
+              "type": "number"
+            },
+            {
+              "id": "2b7b8c98-463c-47cb-b133-1da7459bc431",
+              "name": "shouldAuditSubflows ",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "dcd3d1e3-f035-4d96-9bee-ca4494365606",
+              "name": "companyIdentifiers",
+              "value": "FlagThisTerm,FlagThisAlso",
+              "type": "string"
+            },
+            {
+              "id": "a6025992-1b74-4f0d-b29e-5a8dc621be35",
+              "name": "shouldUseAIReporting",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        1088
+      ],
+      "id": "83c7cc44-265a-4c3c-96b4-43510e5c5be9",
+      "name": "Configuration",
+      "notesInFlow": true,
+      "notes": "For Workflow"
+    },
+    {
+      "parameters": {
+        "content": "## Configure This\n- Add n8n API key\n- Select workflow to audit",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        352,
+        928
+      ],
+      "id": "f1f08f40-ce44-4478-afb9-cedf3eb032d0",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "resource": "execution",
+        "limit": "={{ $json.maxExecutions }}",
+        "filters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "DhMNlbRuxzTMROkZ",
+            "mode": "list",
+            "cachedResultName": "My workflow (#DhMNlbRuxzTMROkZ)"
+          },
+          "status": "success"
+        },
+        "options": {
+          "activeWorkflows": true
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        400,
+        1088
+      ],
+      "id": "4502b8ec-d5d8-4b0d-8eaa-443b0e6a27cf",
+      "name": "Get Latest Successful Executions of Workflow",
+      "notesInFlow": true,
+      "credentials": {
+        "n8nApi": {
+          "id": "xwUYhDd4AcRFpYfL",
+          "name": "n8n account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Configure This\n- In configuration, select which one in `shouldUseAIReporting`\n- If using AI, add API to models on right",
+        "height": 336,
+        "width": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2176,
+        960
+      ],
+      "id": "82e3d4a0-1b49-4f0d-b62a-859c4fef4e02",
+      "name": "Sticky Note6"
     }
   ],
   "pinData": {},
@@ -699,28 +744,6 @@
             "node": "Merge Results",
             "type": "main",
             "index": 1
-          }
-        ]
-      ]
-    },
-    "Get Latest Successful Executions of Workflow": {
-      "main": [
-        [
-          {
-            "node": "Should Audit Subflows?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Configuration": {
-      "main": [
-        [
-          {
-            "node": "Get Latest Successful Executions of Workflow",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -1015,13 +1038,35 @@
           }
         ]
       ]
+    },
+    "Configuration": {
+      "main": [
+        [
+          {
+            "node": "Get Latest Successful Executions of Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Latest Successful Executions of Workflow": {
+      "main": [
+        [
+          {
+            "node": "Should Audit Subflows?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "e67768f3-0f2c-4820-a39e-81148f5acc14",
+  "versionId": "ba1fb18e-2393-4dc4-8ec6-57a5133589df",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "d22bf38c5df9daeb6872ea9d2d5f8f8421979a250a9c783ff1a7b5d41d819222"
