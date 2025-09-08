@@ -48,6 +48,8 @@ It generates a **Markdown or PDF report** that can be consumed directly, publish
 
 ## ⚙️ Setup
 
+### View visual setup guide [here](https://github.com/christinec-dev/n8n-Audit-Workflow/blob/main/SETUP.md). 
+
 ### 1. Import Workflow
 Load the provided `n8n Workflow Auditor.json` into your n8n instance. Do this in its own workflow.
 
