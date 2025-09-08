@@ -49,22 +49,22 @@ It generates a **Markdown or PDF report** that can be consumed directly, publish
 ## ⚙️ Setup
 
 ### 1. Import Workflow
-Load the provided `My workflow 2.json` into your n8n instance. Do this in its own workflow.
+Load the provided `n8n Workflow Auditor.json` into your n8n instance. Do this in its own workflow.
 
 ### 2. Configure Settings
 Open the **Configuration** node and adjust:
 - `maxExecutions` → number of past runs to analyse (default: `5`)  
-- `bottleneckThreshold` → multiplier over average to flag bottlenecks (default: `1.5`)  
-- `unstableThreshold` → stdev/avg ratio to flag instability (default: `0.5`)  
+- `bottleneckThreshold` → multiplier over average to flag bottlenecks (default: `1.5`, should be fine)  
+- `unstableThreshold` → stdev/avg ratio to flag instability (default: `0.5`, should be fine)  
 - `shouldAuditSubflows` → include subflows (`true`/`false`)  
-- `companyIdentifiers` → comma-separated sensitive terms (e.g. `AcmeCorp,ProjectX`)  
+- `companyIdentifiers` → comma-separated sensitive terms you want flagged (e.g. `AcmeCorp,ProjectX`)  
 - `shouldUseAIReporting` → `true` = LLM summarisation · `false` = scripted Markdown
 
 ### 3. Connect Credentials
 Ensure the following credentials are configured in n8n:
-- **n8nApi** → access your instance (used by `Get Executions`)  
+- **n8nApi** → access your instance settings and generate an API key (used by `Get Executions`)  
 - **openAiApi** (or another LLM) → for AI summarisation (if enabled)  
-- **httpCustomAuth** + **githubApi** → for publishing reports as GitHub Gists  
+- **httpCustomAuth** + **githubApi** → for publishing reports as GitHub Gists (optional)
 
 (You can replace this step with Slack, Confluence, or ConvertAPI.)
 
